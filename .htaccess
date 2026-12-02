@@ -1,0 +1,12 @@
+# Configuration Apache (Alwaysdata, Docker php:apache)
+
+Options -Indexes
+DirectoryIndex index.php
+
+# Interdire l'accès direct aux fichiers internes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(lib|templates|bdd|\.git|\.qodo)(/|$) - [F,L]
+    RewriteRule \.(sql|md|yml|yaml|pdf|json)$ - [F,L]
+    RewriteRule ^(Dockerfile|docker-compose\.yml)$ - [F,L]
+</IfModule>

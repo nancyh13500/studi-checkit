@@ -10,20 +10,8 @@ define('TOKENS_FILE', __DIR__ . '/tokens.json');
  */
 function getCookieDomain(): ?string
 {
-    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-
-    if (strpos($host, 'localhost') !== false || strpos($host, '127.0.0.1') !== false) {
-        // Si c'est localhost, ne pas définir de domaine
-        return null;
-    }
-
-    // Pour o2switch, extraire le domaine principal (sites-webnex.fr)
-    // Ne pas utiliser de sous-domaine pour le cookie, utiliser le domaine parent
-    if (strpos($host, 'sites-webnex.fr') !== false) {
-        return '.sites-webnex.fr';
-    }
-
-    // Par défaut, ne pas définir de domaine (le navigateur utilisera le domaine actuel)
+    // Pas de domaine explicite : le navigateur utilise le domaine courant,
+    // ce qui fonctionne en local comme chez n'importe quel hébergeur.
     return null;
 }
 

@@ -114,7 +114,7 @@ function createPasswordResetToken(PDO $pdo, string $email): string|false
 
     // Générer un token
     $token = generateResetToken();
-    
+
     // Définir l'expiration (1 heure)
     $expires = date('Y-m-d H:i:s', time() + 3600);
 
@@ -123,7 +123,7 @@ function createPasswordResetToken(PDO $pdo, string $email): string|false
     $query->bindValue(':token', $token, PDO::PARAM_STR);
     $query->bindValue(':expires', $expires, PDO::PARAM_STR);
     $query->bindValue(':email', $email, PDO::PARAM_STR);
-    
+
     if ($query->execute()) {
         return $token;
     }

@@ -261,7 +261,10 @@ require_once __DIR__ . "/../templates/header.php";
             </div>
         </form>
     <?php } else { ?>
-        <h1><?= $list ? 'Modifier la liste' : 'Ajouter une liste' ?></h1>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><?= $list ? 'Modifier la liste' : 'Ajouter une liste' ?></h1>
+            <a href="mes-listes.php" class="btn btn-outline-primary">Retour aux listes</a>
+        </div>
 
         <?php if ($success) { ?>
             <div class="alert alert-success" role="alert">
