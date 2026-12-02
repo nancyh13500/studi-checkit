@@ -63,6 +63,10 @@ require_once __DIR__ . "/templates/header.php";
 
         <input type="submit" name="loginUser" value="Connexion" class="btn btn-primary">
     </form>
+
+    <div class="mt-3">
+        <p>Pas encore de compte ? <a href="pages/inscription.php">S'inscrire</a></p>
+    </div>
 </div>
 
 <?php require_once __DIR__ . "/templates/footer.php" ?>

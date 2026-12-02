@@ -50,6 +50,7 @@ function asset($path) {
                     <a href="<?= $basePath ?>logout.php" class="btn btn-outline-primary me-2">Déconnexion</a>
                 <?php } else { ?>
                     <a href="<?= $basePath ?>login.php" class="btn btn-outline-primary me-2">Se connecter</a>
+                    <a href="<?= $basePath ?>pages/inscription.php" class="btn btn-primary">S'inscrire</a>
                 <?php } ?>
             </div>
         </header>

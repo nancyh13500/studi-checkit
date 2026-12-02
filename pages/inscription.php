@@ -3,21 +3,18 @@ require_once __DIR__ . "/../lib/session.php";
 require_once __DIR__ . "/../lib/pdo.php";
 require_once __DIR__ . "/../lib/user.php";
 
+// Un utilisateur déjà connecté n'a pas besoin de s'inscrire
+if (isUserConnected()) {
+    header('location: mes-listes.php');
+    exit();
+}
+
 $errors = [];
 
 if (isset($_POST['registerUser'])) {
     // Récupération et validation des données
-    $nickname = trim($_POST['nickname'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
-    $passwordConfirm = $_POST['password_confirm'] ?? '';
-
-    // Validation du pseudonyme
-    if (empty($nickname)) {
-        $errors[] = "Le pseudonyme est requis";
-    } elseif (strlen($nickname) < 3) {
-        $errors[] = "Le pseudonyme doit contenir au moins 3 caractères";
-    }
 
     // Validation de l'email
     if (empty($email)) {
@@ -33,19 +30,18 @@ if (isset($_POST['registerUser'])) {
         $errors[] = "Le mot de passe doit contenir au moins 6 caractères";
     }
 
-    // Vérification de la confirmation du mot de passe
-    if ($password !== $passwordConfirm) {
-        $errors[] = "Les mots de passe ne correspondent pas";
-    }
-
     // Si aucune erreur, créer l'utilisateur
     if (empty($errors)) {
+        // Le pseudonyme est obligatoire en base : on utilise la partie avant le @ de l'email
+        $nickname = strstr($email, '@', true);
+
         $user = createUser($pdo, $nickname, $email, $password);
 
         if ($user) {
             // Inscription réussie, connecter l'utilisateur automatiquement
+            session_regenerate_id(true);
             $_SESSION['user'] = $user;
-            header('location: ../index.php');
+            header('location: mes-listes.php');
             exit();
         } else {
             $errors[] = "Cet email est déjà utilisé";
@@ -69,23 +65,14 @@ require_once __DIR__ . "/../templates/header.php";
 
     <form action="" method="post">
         <div class="mb-3">
-            <label for="nickname" class="form-label">Pseudonyme</label>
-            <input type="text" name="nickname" id="nickname" class="form-control"
-                value="<?= htmlspecialchars($_POST['nickname'] ?? ''); ?>" required>
-        </div>
-        <div class="mb-3">
             <label for="email" class="form-label">Email</label>
             <input type="email" name="email" id="email" class="form-control"
                 value="<?= htmlspecialchars($_POST['email'] ?? ''); ?>" required>
         </div>
         <div class="mb-3">
             <label for="password" class="form-label">Mot de passe</label>
-            <input type="password" name="password" id="password" class="form-control" required>
+            <input type="password" name="password" id="password" class="form-control" minlength="6" required>
             <small class="form-text text-muted">Le mot de passe doit contenir au moins 6 caractères</small>
-        </div>
-        <div class="mb-3">
-            <label for="password_confirm" class="form-label">Confirmer le mot de passe</label>
-            <input type="password" name="password_confirm" id="password_confirm" class="form-control" required>
         </div>
 
         <input type="submit" name="registerUser" value="S'inscrire" class="btn btn-primary">
@@ -97,4 +84,3 @@ require_once __DIR__ . "/../templates/header.php";
 </div>
 
 <?php require_once __DIR__ . "/../templates/footer.php" ?>
-
